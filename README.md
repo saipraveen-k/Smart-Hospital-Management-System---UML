@@ -7,6 +7,8 @@ First, run the development server:
 ```bash
 npm run dev
 # or
+![Demo](docs/demo.gif)
+
 yarn dev
 # or
 pnpm dev
