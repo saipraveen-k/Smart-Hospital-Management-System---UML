@@ -62,7 +62,7 @@ const NavGroup: React.FC<NavGroupProps> = ({ title, icon, isOpenDefault = true, 
 
 export const Sidebar: React.FC = () => {
   const pathname = usePathname();
-  const { theme, toggleTheme, setPresentationMode, setDemoTourActive } = useDemoStore();
+  const { theme, toggleTheme, setPresentationMode, setDemoTourActive, isSidebarOpen, setSidebarOpen } = useDemoStore();
 
   const isActive = (path: string) => pathname === path;
 
@@ -74,7 +74,17 @@ export const Sidebar: React.FC = () => {
     }`;
 
   return (
-    <aside className="w-64 h-[calc(100vh-4rem)] sticky top-16 bg-white dark:bg-gray-950 border-r border-gray-200 dark:border-gray-800 flex flex-col justify-between overflow-y-auto p-4 select-none shrink-0 transition-colors">
+    <>
+      {isSidebarOpen && (
+        <div aria-hidden="true" onClick={() => setSidebarOpen(false)} className="fixed inset-0 top-16 z-30 bg-gray-950/50 lg:hidden" />
+      )}
+      <aside
+        id="sidebar"
+        onClick={(event) => (event.target as HTMLElement).closest('a') && setSidebarOpen(false)}
+        className={`w-64 h-[calc(100vh-4rem)] fixed z-40 lg:sticky lg:z-auto top-16 bg-white dark:bg-gray-950 border-r border-gray-200 dark:border-gray-800 flex-col justify-between overflow-y-auto p-4 select-none shrink-0 transition-colors lg:flex ${
+          isSidebarOpen ? 'flex' : 'hidden'
+        }`}
+      >
       <div className="space-y-4">
         {/* Core Navigation */}
         <div className="space-y-1">
@@ -238,6 +248,7 @@ export const Sidebar: React.FC = () => {
           <span className="text-[10px] font-mono opacity-60 uppercase">{theme}</span>
         </button>
       </div>
-    </aside>
+      </aside>
+    </>
   );
 };

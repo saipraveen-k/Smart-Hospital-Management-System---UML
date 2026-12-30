@@ -52,6 +52,10 @@ interface DemoStore {
   isCommandPaletteOpen: boolean;
   setCommandPaletteOpen: (open: boolean) => void;
 
+  // The sidebar is always visible on large screens
+  isSidebarOpen: boolean;
+  setSidebarOpen: (open: boolean) => void;
+
   isNotificationDrawerOpen: boolean;
   setNotificationDrawerOpen: (open: boolean) => void;
 
@@ -132,6 +136,9 @@ export const useDemoStore = create<DemoStore>((set, get) => ({
 
   isCommandPaletteOpen: false,
   setCommandPaletteOpen: (open) => set({ isCommandPaletteOpen: open }),
+
+  isSidebarOpen: false,
+  setSidebarOpen: (open) => set({ isSidebarOpen: open }),
 
   isNotificationDrawerOpen: false,
   setNotificationDrawerOpen: (open) => set({ isNotificationDrawerOpen: open }),
