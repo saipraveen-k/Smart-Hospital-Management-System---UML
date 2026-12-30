@@ -118,7 +118,7 @@ export default function UseCasesPage() {
         </div>
 
         <div className="text-xs font-mono text-gray-500 font-semibold">
-          Showing {filteredUseCases.length} of 35 Use Cases
+          Showing {filteredUseCases.length} of {USE_CASES.length} (35 use cases and {USE_CASES.length - 35} sub-cases)
         </div>
       </div>
 
